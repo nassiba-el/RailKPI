@@ -1,0 +1,8 @@
+-- Exemple 3 : gare de départ et gare d'arrivée avec tri
+ANALYSER
+    KPI total_trains = COMPTER(),
+    KPI retard_max = MAX(retard_minutes)
+DEPUIS circulation
+VIA DEPART("Rabat") ET ARRIVEE("Casa Voyageurs")
+FILTRER annule = FAUX
+TRIER_PAR retard_max DESC;

@@ -1,0 +1,8 @@
+-- Exemple 1 : requête de référence RailKPI
+ANALYSER
+    KPI retard_moyen = MOYENNE(retard_minutes),
+    KPI taux_retard = TAUX(retard_minutes > 5)
+DEPUIS circulation
+FILTRER date_circulation >= "2026-01-01"
+GROUPER_PAR mois
+TRIER_PAR retard_moyen DESC;

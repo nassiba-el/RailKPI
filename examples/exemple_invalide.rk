@@ -1,0 +1,4 @@
+-- Exemple volontairement invalide : appel de fonction incomplet
+ANALYSER
+    KPI retard_moyen = MOYENNE(
+DEPUIS circulation

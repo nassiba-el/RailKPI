@@ -1,0 +1,5 @@
+-- Exemple 4 : priorité ET sur OU
+ANALYSER
+    KPI nombre_retards = COMPTER()
+DEPUIS circulation
+FILTRER retard_minutes > 5 ET annule = FAUX OU retard_minutes > 30;

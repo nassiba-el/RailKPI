@@ -1,0 +1,5 @@
+-- Exemple 2 : filtre sur la gare de départ
+ANALYSER
+    KPI retard_moyen = MOYENNE(retard_minutes)
+DEPUIS circulation
+VIA DEPART("Rabat");

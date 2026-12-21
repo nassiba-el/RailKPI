@@ -1,0 +1,5 @@
+-- Exemple 5 : parenthèses modifiant la priorité ET / OU
+ANALYSER
+    KPI nombre_retards = COMPTER()
+DEPUIS circulation
+FILTRER retard_minutes > 5 ET (annule = VRAI OU retard_minutes > 30);
