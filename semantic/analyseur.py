@@ -31,8 +31,10 @@ def analyser_requete(query, acces, erreurs):
 
     source = alias(query.source)
     calculees = {}
-    if query.group_by == "mois":
-        calculees["mois"] = f"EXTRACT(MONTH FROM {source}.{COLONNE_DATE})"
+    parties = {"mois": "MONTH", "annee": "YEAR"}
+    if query.group_by in parties:
+        calculees[query.group_by] = (
+            f"EXTRACT({parties[query.group_by]} FROM {source}.{COLONNE_DATE})")
 
     return ValidatedQuery(
         query=query,

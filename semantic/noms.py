@@ -44,7 +44,7 @@ def verifier_noms(query, acces, erreurs):
     noeuds += identifiants(query.where)
     references = [(n.name, n) for n in noeuds]
 
-    if query.group_by == "mois":
+    if query.group_by in ("mois", "annee"):
         if acces.type_colonne(query.source, COLONNE_DATE) != "DATE":
             erreurs.ajouter("'mois' exige une date dans la table source", query)
     elif query.group_by is not None:
