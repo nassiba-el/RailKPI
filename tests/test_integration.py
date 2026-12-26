@@ -25,3 +25,25 @@ def test_moyenne_sur_booleen():
 def test_gare_ambigue():
     valide, erreurs = lancer("COMPTER()", "GROUPER_PAR nom_gare")
     assert valide is None and len(erreurs) == 1
+
+
+
+def test_taux_sans_condition():
+    _, erreurs = lancer("TAUX(retard_minutes)")
+    assert len(erreurs) == 1
+
+
+def test_rapport():
+    _, erreurs = lancer("RAPPORT(MOYENNE(retard_minutes), COMPTER())")
+    assert erreurs == []
+    _, erreurs = lancer("RAPPORT(retard_minutes, COMPTER())")
+    assert len(erreurs) == 1
+
+
+def test_tables_non_reliees():
+    schema = DemoSchema()
+    schema.foreign_keys = [fk for fk in schema.foreign_keys if fk[2] != "ligne"]
+    script = "ANALYSER KPI k = COMPTER() DEPUIS circulation GROUPER_PAR nom_ligne;"
+    programme = Parser(Lexer(script).tokenize()).parse()
+    _, erreurs = analyser(programme, schema)
+    assert len(erreurs) == 1
